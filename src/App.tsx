@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { AppShell } from './components/layout/AppShell';
 import { CinematicIntro } from './components/ui/CinematicIntro';
 import { Dashboard } from './pages/Dashboard';
+import { NoxAI } from './pages/NoxAI';
 import { Study } from './pages/Study';
 import { Reset15 } from './pages/Reset15';
 import { Habits } from './pages/Habits';
@@ -86,6 +87,7 @@ const MainRouter: React.FC = () => {
       ) : (
         <AppShell>
           {activeRoute === 'dashboard' && <Dashboard />}
+          {activeRoute === 'nox' && <NoxAI />}
           {activeRoute === 'study' && <Study />}
           {activeRoute === 'reset15' && <Reset15 />}
           {activeRoute === 'habits' && <Habits />}

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { NoxCard, ProgressBar } from '../components/ui/Card';
+import { ParticleEngine } from '../components/ui/ParticleEngine';
 import { formatDisplayDate, formatTimerSeconds } from '../utils/date';
 
 const PROTOCOL_STEPS = [
@@ -119,8 +120,14 @@ export const Reset15: React.FC = () => {
             title="15-Minute Reset Timer"
             subtitle="Breathe and let the wave pass"
             icon={<Wind className="h-4 w-4" />}
+            className="relative overflow-hidden"
           >
-            <div className="flex flex-col items-center py-4">
+            <ParticleEngine
+              mode="reset15"
+              interactive={true}
+              className="absolute inset-0 z-0 opacity-60"
+            />
+            <div className="relative z-10 flex flex-col items-center py-4">
               {/* Breathing Circle */}
               <div className="relative flex h-44 w-44 items-center justify-center">
                 <div

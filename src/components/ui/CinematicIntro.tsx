@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, VolumeX, FastForward } from 'lucide-react';
 import { playStartupAmbience } from '../../utils/sound';
+import { ParticleEngine } from './ParticleEngine';
 
 interface CinematicIntroProps {
   mode: 'full' | 'short';
@@ -36,25 +37,6 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   const [progress, setProgress] = useState(mode === 'short' ? 100 : 0);
   const [exiting, setExiting] = useState(false);
   const completedRef = useRef(false);
-
-  // Static deterministic particle positions (GPU-friendly transform/opacity)
-  const particles = useMemo(
-    () => [
-      { left: '14%', top: '22%', delay: '0.1s', size: 2 },
-      { left: '24%', top: '68%', delay: '0.8s', size: 3 },
-      { left: '33%', top: '34%', delay: '1.3s', size: 2 },
-      { left: '42%', top: '76%', delay: '0.4s', size: 2 },
-      { left: '58%', top: '24%', delay: '1.1s', size: 3 },
-      { left: '66%', top: '64%', delay: '0.3s', size: 2 },
-      { left: '75%', top: '32%', delay: '1.5s', size: 2 },
-      { left: '84%', top: '72%', delay: '0.6s', size: 3 },
-      { left: '20%', top: '48%', delay: '1.8s', size: 2 },
-      { left: '80%', top: '46%', delay: '1.0s', size: 2 },
-      { left: '48%', top: '16%', delay: '0.5s', size: 2 },
-      { left: '52%', top: '82%', delay: '1.4s', size: 2 },
-    ],
-    []
-  );
 
   const finishIntro = () => {
     if (completedRef.current) return;
@@ -159,28 +141,15 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       {/* Subtle Scanlines */}
       <div className="nox-scanlines pointer-events-none absolute inset-0 opacity-60" />
 
+      {/* GPU Particle Sculpture Emerging from Darkness */}
+      <ParticleEngine mode="startup" interactive={false} className="absolute inset-0 z-0" />
+
       {/* Center Crimson Ambient Core */}
       <div
         className={`pointer-events-none absolute h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full bg-[radial-gradient(circle,rgba(178,13,45,0.28)_0%,rgba(230,57,80,0.08)_42%,transparent_72%)] transition-opacity duration-1000 ${
           phase === 'awakening' ? 'opacity-70' : 'opacity-100'
         } ${!prefersReducedMotion ? 'nox-pulse-core' : ''}`}
       />
-
-      {/* Digital Particles */}
-      {!prefersReducedMotion &&
-        particles.map((p, idx) => (
-          <span
-            key={idx}
-            className="nox-particle pointer-events-none absolute rounded-full bg-[#E63950]/70"
-            style={{
-              left: p.left,
-              top: p.top,
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              animationDelay: p.delay,
-            }}
-          />
-        ))}
 
       {/* Scene 4 Crimson Sweep Beam */}
       {phase === 'transition' && !prefersReducedMotion && (

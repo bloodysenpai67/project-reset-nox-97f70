@@ -14,6 +14,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { NoxCard, ProgressBar, EmptyState } from '../components/ui/Card';
 import { Modal } from '../components/ui/Modal';
+import { ParticleEngine } from '../components/ui/ParticleEngine';
 import {
   formatDisplayDate,
   formatDurationMinutes,
@@ -179,7 +180,15 @@ export const Study: React.FC = () => {
         icon={<Clock className="h-4 w-4" />}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-6">
+          <div className="relative overflow-hidden lg:col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-6">
+            {studyTimer.mode === 'running' && (
+              <ParticleEngine
+                mode="focus"
+                interactive={false}
+                className="absolute inset-0 z-0 opacity-60"
+              />
+            )}
+            <div className="relative z-10 flex flex-col items-center w-full">
             <div className="flex gap-2 mb-4">
               {[25, 50, 90].map((m) => (
                 <button
@@ -263,6 +272,7 @@ export const Study: React.FC = () => {
               >
                 <RotateCcw className="h-4 w-4" /> Reset
               </button>
+            </div>
             </div>
           </div>
 

@@ -99,6 +99,7 @@ export function sanitizeAppData(raw: unknown): AppData {
         : {},
     journalEntries: Array.isArray(obj.journalEntries) ? obj.journalEntries : [],
     reset15Sessions: Array.isArray(obj.reset15Sessions) ? obj.reset15Sessions : [],
+    noxConversations: Array.isArray(obj.noxConversations) ? obj.noxConversations : [],
   };
 }
 

@@ -26,6 +26,7 @@ import {
 } from 'recharts';
 import { useApp } from '../context/AppContext';
 import { NoxCard, ProgressBar } from '../components/ui/Card';
+import { ParticleEngine } from '../components/ui/ParticleEngine';
 import {
   calculateCurrentStreak,
   formatDurationMinutes,
@@ -102,29 +103,43 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 nox-dashboard-emerge">
-      {/* Daily Motivational Banner */}
-      <div className="rounded-xl border border-[#B20D2D]/35 bg-gradient-to-r from-[#111827] via-[#0D1220] to-[#111827] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B20D2D]/20 text-[#E63950] border border-[#B20D2D]/40">
-            <Sparkles className="h-4 w-4" />
-          </div>
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E63950]">
-              Daily Directive
+      {/* Interactive Particle Hero Command Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#B20D2D]/35 bg-[#070A12] min-h-[168px] flex flex-col justify-between p-5 sm:p-6">
+        <ParticleEngine
+          mode={studyTimer.mode === 'running' ? 'focus' : 'dashboard'}
+          interactive={true}
+          className="absolute inset-0 z-0 opacity-90"
+        />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#070A12]/90 via-[#070A12]/55 to-[#070A12]/80" />
+
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3 max-w-2xl">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B20D2D]/25 text-[#E63950] border border-[#B20D2D]/50 backdrop-blur-xs">
+              <Sparkles className="h-4 w-4" />
             </div>
-            <p className="mt-1 text-sm sm:text-base font-medium text-[#F5F7FA]">
-              "{dailyMessage}"
-            </p>
+            <div>
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E63950]">
+                <span>Daily Directive</span>
+                <span className="text-[#AA88FF]">•</span>
+                <span className="text-[#8B95A7]">
+                  {studyTimer.mode === 'running' ? 'Focus Mode Active' : 'Interactive Core'}
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm sm:text-base font-medium text-[#F5F7FA] drop-shadow-xs">
+                "{dailyMessage}"
+              </p>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveRoute('reset15')}
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-[#8B95A7]/30 bg-[#0D1220]/90 backdrop-blur-xs px-4 py-2.5 text-xs font-medium text-[#F5F7FA] hover:border-[#E63950]/60 transition-colors"
+          >
+            <ShieldAlert className="h-3.5 w-3.5 text-[#E63950]" />
+            <span>Need a Pause? RESET-15</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setActiveRoute('reset15')}
-          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-[#8B95A7]/25 bg-[#0D1220] px-3.5 py-2 text-xs font-medium text-[#F5F7FA] hover:border-[#E63950]/50 transition-colors"
-        >
-          <ShieldAlert className="h-3.5 w-3.5 text-[#E63950]" />
-          <span>Need a Pause? RESET-15</span>
-        </button>
       </div>
 
       {/* Daily Overview Metrics */}

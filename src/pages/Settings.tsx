@@ -13,12 +13,13 @@ import {
   Palette,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import type { ThemePreset } from '../types';
+import type { ParticleQualitySetting, ThemePreset } from '../types';
 import { NoxCard } from '../components/ui/Card';
 import { Modal } from '../components/ui/Modal';
 import { validateImportedJson } from '../storage/db';
 import { playTacticalChime } from '../utils/sound';
 import { getLocalDateKey } from '../utils/date';
+import { detectWebGLCapabilities, resolveParticleCount } from '../utils/webglCapabilities';
 
 const THEMES: { id: ThemePreset; label: string; desc: string }[] = [
   { id: 'obsidian', label: 'NOX Obsidian', desc: 'Deep #070A12 tactical dark' },
@@ -304,6 +305,54 @@ export const Settings: React.FC = () => {
                   </div>
                 </div>
               </div>
+
+              {/* GPU Particle Engine Quality */}
+              {(() => {
+                const caps = detectWebGLCapabilities();
+                const activeCount = resolveParticleCount(data.settings.particleQuality, caps);
+                const tiers: { id: ParticleQualitySetting; label: string }[] = [
+                  { id: 'auto', label: `Auto (${caps.recommendedTier})` },
+                  { id: 'high', label: 'High (262k)' },
+                  { id: 'medium', label: 'Mid (32k)' },
+                  { id: 'low', label: 'Low (8k)' },
+                  { id: 'off', label: 'Off' },
+                ];
+                return (
+                  <div className="rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-semibold text-[#F5F7FA]">
+                          GPU Particle Engine (WebGL)
+                        </div>
+                        <div className="text-[11px] text-[#8B95A7]">
+                          {caps.webglSupported
+                            ? `${caps.webgl2 ? 'WebGL2' : 'WebGL1'} • ${activeCount.toLocaleString()} active particles`
+                            : 'WebGL unsupported — CSS fallback active'}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {tiers.map((t) => {
+                        const active = data.settings.particleQuality === t.id;
+                        return (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => updateSettings({ particleQuality: t.id })}
+                            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium border transition-colors ${
+                              active
+                                ? 'border-[#E63950] bg-[#B20D2D]/20 text-[#F5F7FA]'
+                                : 'border-[#8B95A7]/20 bg-[#111827] text-[#8B95A7] hover:text-[#F5F7FA]'
+                            }`}
+                          >
+                            {t.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div>
                 <div className="text-xs font-medium text-[#8B95A7] mb-2">Theme Preset</div>

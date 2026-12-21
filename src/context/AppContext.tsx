@@ -5,6 +5,9 @@ import type {
   Habit,
   JournalEntry,
   NavRoute,
+  NoxActionProposal,
+  NoxConversation,
+  NoxMessage,
   Reset15Session,
   Reset15TimerState,
   RoutineItem,
@@ -83,6 +86,22 @@ interface AppContextValue {
   addJournalEntry: (entry: Omit<JournalEntry, 'id' | 'createdAt' | 'date'> & { date?: string }) => void;
   updateJournalEntry: (id: string, patch: Partial<Omit<JournalEntry, 'id' | 'createdAt'>>) => void;
   deleteJournalEntry: (id: string) => void;
+
+  // Study Timer quick start
+  startStudyTimerWithPreset: (minutes: number, topic?: string) => void;
+
+  // NOX AI Conversations
+  createNoxConversation: () => string;
+  appendNoxMessage: (conversationId: string, message: NoxMessage) => void;
+  updateNoxActionStatus: (
+    conversationId: string,
+    messageId: string,
+    actionId: string,
+    status: NoxActionProposal['status']
+  ) => void;
+  deleteNoxConversation: (conversationId: string) => void;
+  clearNoxConversation: (conversationId: string) => void;
+  clearAllNoxConversations: () => void;
 
   // Data Management
   importData: (newData: AppData) => void;
@@ -695,6 +714,118 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   }, []);
 
+  const startStudyTimerWithPreset = useCallback(
+    (minutes: number, topic?: string) => {
+      const validMins = minutes === 50 || minutes === 90 ? minutes : 25;
+      setStudyTimer((prev) => ({
+        ...prev,
+        mode: 'running',
+        presetMinutes: validMins,
+        topic: topic !== undefined ? topic : prev.topic,
+        remainingSeconds: validMins * 60,
+        elapsedActiveSeconds: 0,
+        startedAt: new Date().toISOString(),
+      }));
+      showToast(`Started ${validMins}-minute focus timer.`);
+    },
+    [showToast]
+  );
+
+  // NOX AI Conversations
+  const createNoxConversation = useCallback((): string => {
+    const id = makeId('nox');
+    const nowIso = new Date().toISOString();
+    const newConv: NoxConversation = {
+      id,
+      title: 'New Conversation',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      messages: [],
+    };
+    setData((prev) => ({
+      ...prev,
+      noxConversations: [newConv, ...prev.noxConversations],
+    }));
+    return id;
+  }, []);
+
+  const appendNoxMessage = useCallback((conversationId: string, message: NoxMessage) => {
+    const nowIso = new Date().toISOString();
+    setData((prev) => ({
+      ...prev,
+      noxConversations: prev.noxConversations.map((conv) => {
+        if (conv.id !== conversationId) return conv;
+        const nextMessages = [...conv.messages, message];
+        const firstUser = nextMessages.find((m) => m.role === 'user');
+        const nextTitle =
+          conv.title === 'New Conversation' && firstUser
+            ? firstUser.content.slice(0, 42) + (firstUser.content.length > 42 ? '…' : '')
+            : conv.title;
+        return {
+          ...conv,
+          title: nextTitle,
+          updatedAt: nowIso,
+          messages: nextMessages,
+        };
+      }),
+    }));
+  }, []);
+
+  const updateNoxActionStatus = useCallback(
+    (
+      conversationId: string,
+      messageId: string,
+      actionId: string,
+      status: NoxActionProposal['status']
+    ) => {
+      setData((prev) => ({
+        ...prev,
+        noxConversations: prev.noxConversations.map((conv) => {
+          if (conv.id !== conversationId) return conv;
+          return {
+            ...conv,
+            messages: conv.messages.map((msg) => {
+              if (msg.id !== messageId || !msg.actionProposals) return msg;
+              return {
+                ...msg,
+                actionProposals: msg.actionProposals.map((act) =>
+                  act.id === actionId ? { ...act, status } : act
+                ),
+              };
+            }),
+          };
+        }),
+      }));
+    },
+    []
+  );
+
+  const deleteNoxConversation = useCallback((conversationId: string) => {
+    setData((prev) => ({
+      ...prev,
+      noxConversations: prev.noxConversations.filter((c) => c.id !== conversationId),
+    }));
+  }, []);
+
+  const clearNoxConversation = useCallback((conversationId: string) => {
+    setData((prev) => ({
+      ...prev,
+      noxConversations: prev.noxConversations.map((c) =>
+        c.id === conversationId
+          ? { ...c, title: 'New Conversation', updatedAt: new Date().toISOString(), messages: [] }
+          : c
+      ),
+    }));
+  }, []);
+
+  const clearAllNoxConversations = useCallback(() => {
+    setData((prev) => ({
+      ...prev,
+      noxConversations: [],
+    }));
+    showToast('All NOX AI chat history cleared.');
+  }, [showToast]);
+
   // Data Management
   const importData = useCallback(
     (newData: AppData) => {
@@ -759,6 +890,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addJournalEntry,
         updateJournalEntry,
         deleteJournalEntry,
+        startStudyTimerWithPreset,
+        createNoxConversation,
+        appendNoxMessage,
+        updateNoxActionStatus,
+        deleteNoxConversation,
+        clearNoxConversation,
+        clearAllNoxConversations,
         importData,
         resetAllData,
       }}

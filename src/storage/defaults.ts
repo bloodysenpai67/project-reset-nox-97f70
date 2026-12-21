@@ -8,6 +8,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   soundEnabled: true,
   introEnabled: true,
   introSoundEnabled: false,
+  noxShareAppContext: true,
+  noxShareJournal: false,
+  particleQuality: 'auto',
   theme: 'obsidian',
   dailyMission: 'Complete deep study blocks, honor core habits, and protect focus.',
 };
@@ -148,5 +151,6 @@ export function createDefaultAppData(): AppData {
     routineCompletions: {},
     journalEntries: [],
     reset15Sessions: [],
+    noxConversations: [],
   };
 }

@@ -48,6 +48,17 @@ export const NoxDrawer: React.FC = () => {
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveRoute('nox');
+              setNoxOpen(false);
+            }}
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#B20D2D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#E63950] transition-colors"
+          >
+            <Bot className="h-4 w-4" /> Open Full NOX AI Chat
+          </button>
+
           <div className="rounded-xl border border-[#B20D2D]/30 bg-[#111827]/90 p-4">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#E63950]">
               <ShieldCheck className="h-4 w-4" />

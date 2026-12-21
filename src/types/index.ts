@@ -1,5 +1,6 @@
 export type NavRoute =
   | 'dashboard'
+  | 'nox'
   | 'study'
   | 'reset15'
   | 'habits'
@@ -9,6 +10,7 @@ export type NavRoute =
   | 'settings';
 
 export type ThemePreset = 'obsidian' | 'crimson' | 'slate';
+export type ParticleQualitySetting = 'auto' | 'high' | 'medium' | 'low' | 'off';
 
 export interface UserSettings {
   displayName: string;
@@ -18,6 +20,9 @@ export interface UserSettings {
   soundEnabled: boolean;
   introEnabled: boolean;
   introSoundEnabled: boolean;
+  noxShareAppContext: boolean;
+  noxShareJournal: boolean;
+  particleQuality: ParticleQualitySetting;
   theme: ThemePreset;
   dailyMission: string;
 }
@@ -100,6 +105,41 @@ export interface Reset15Session {
   reflection: string;
 }
 
+export type NoxActionType =
+  | 'start_study_timer'
+  | 'show_today_progress'
+  | 'show_incomplete_habits'
+  | 'add_habit'
+  | 'create_study_task'
+  | 'navigate_to'
+  | 'show_daily_routine';
+
+export interface NoxActionProposal {
+  id: string;
+  type: NoxActionType;
+  label: string;
+  payload: Record<string, unknown>;
+  requiresConfirmation: boolean;
+  status: 'pending' | 'executed' | 'cancelled';
+}
+
+export interface NoxMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string; // ISO
+  mode?: 'live-ai' | 'offline-fallback';
+  actionProposals?: NoxActionProposal[];
+}
+
+export interface NoxConversation {
+  id: string;
+  title: string;
+  createdAt: string; // ISO
+  updatedAt: string; // ISO
+  messages: NoxMessage[];
+}
+
 export interface AppData {
   version: number;
   settings: UserSettings;
@@ -111,6 +151,7 @@ export interface AppData {
   routineCompletions: Record<string, string[]>; // date -> routineId[]
   journalEntries: JournalEntry[];
   reset15Sessions: Reset15Session[];
+  noxConversations: NoxConversation[];
 }
 
 export interface ActiveTimerState {

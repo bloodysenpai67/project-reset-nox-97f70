@@ -30,6 +30,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: <LayoutDashboard className="h-4 w-4" /> },
+  { id: 'nox', label: 'NOX AI', shortLabel: 'NOX AI', icon: <Bot className="h-4 w-4" /> },
   { id: 'study', label: 'Study', shortLabel: 'Study', icon: <BookOpen className="h-4 w-4" /> },
   { id: 'reset15', label: 'RESET-15', shortLabel: 'RESET-15', icon: <ShieldAlert className="h-4 w-4" /> },
   { id: 'habits', label: 'Habits', shortLabel: 'Habits', icon: <CheckSquare className="h-4 w-4" /> },
@@ -39,7 +40,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'settings', label: 'Settings', shortLabel: 'Settings', icon: <Settings className="h-4 w-4" /> },
 ];
 
-const MOBILE_PRIMARY_IDS: NavRoute[] = ['dashboard', 'study', 'reset15', 'habits'];
+const MOBILE_PRIMARY_IDS: NavRoute[] = ['dashboard', 'nox', 'study', 'habits'];
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
