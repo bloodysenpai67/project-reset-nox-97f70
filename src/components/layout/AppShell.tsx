@@ -177,7 +177,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               <span className="hidden md:inline text-[#8B95A7]">NOX:</span>
-              <span className="hidden sm:inline">ONLINE</span>
+              <span className="hidden sm:inline">SYSTEM READY</span>
               <Bot className="h-3.5 w-3.5 text-[#E63950]" />
             </button>
 
@@ -196,8 +196,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </header>
 
         {/* Page Container */}
-        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto">
-          {children}
+        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto flex flex-col">
+          <div className="flex-1">{children}</div>
+          <footer className="mt-10 border-t border-[#8B95A7]/15 pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] tracking-[0.16em] text-[#8B95A7] uppercase">
+            <span>PROJECT RESET 1.0 // NOX SYSTEM READY</span>
+            <span>
+              CREATED BY <span className="text-[#E63950] font-semibold">BLOODY SENPAI</span>
+            </span>
+          </footer>
         </main>
       </div>
 

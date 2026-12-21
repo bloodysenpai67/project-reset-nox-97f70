@@ -101,7 +101,7 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 nox-dashboard-emerge">
       {/* Daily Motivational Banner */}
       <div className="rounded-xl border border-[#B20D2D]/35 bg-gradient-to-r from-[#111827] via-[#0D1220] to-[#111827] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -191,6 +191,7 @@ export const Dashboard: React.FC = () => {
           title="Daily Mission"
           subtitle="Primary objective for today"
           icon={<Target className="h-4 w-4" />}
+          className="nox-stagger-card"
           action={
             !editingMission ? (
               <button

@@ -247,6 +247,64 @@ export const Settings: React.FC = () => {
                 </div>
               </div>
 
+              {/* Cinematic Intro Controls */}
+              <div className="rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-3.5 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-semibold text-[#F5F7FA]">
+                      Cinematic Entry Animation
+                    </div>
+                    <div className="text-[11px] text-[#8B95A7]">
+                      Play NOX startup sequence on launch
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateSettings({ introEnabled: !data.settings.introEnabled })}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold ${
+                      data.settings.introEnabled
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        : 'bg-[#111827] text-[#8B95A7] border border-[#8B95A7]/25'
+                    }`}
+                  >
+                    {data.settings.introEnabled ? 'ENABLED' : 'DISABLED'}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#8B95A7]/10">
+                  <div>
+                    <div className="text-xs font-semibold text-[#F5F7FA]">
+                      Startup Sound (Off by Default)
+                    </div>
+                    <div className="text-[11px] text-[#8B95A7]">
+                      Optional futuristic ambience on intro
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('nox:replay-intro'))}
+                      className="rounded-lg border border-[#B20D2D]/50 bg-[#B20D2D]/15 px-2.5 py-1 text-[11px] font-medium text-[#F5F7FA] hover:bg-[#B20D2D]/30"
+                    >
+                      Replay Intro
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateSettings({ introSoundEnabled: !data.settings.introSoundEnabled })
+                      }
+                      className={`rounded-lg px-3 py-1 text-xs font-semibold ${
+                        data.settings.introSoundEnabled
+                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                          : 'bg-[#111827] text-[#8B95A7] border border-[#8B95A7]/25'
+                      }`}
+                    >
+                      {data.settings.introSoundEnabled ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <div className="text-xs font-medium text-[#8B95A7] mb-2">Theme Preset</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -386,6 +444,40 @@ export const Settings: React.FC = () => {
               <Trash2 className="h-4 w-4" />
               Reset Application Data
             </button>
+          </div>
+        </div>
+      </NoxCard>
+
+      {/* About & Application Information */}
+      <NoxCard
+        title="About & Application Information"
+        subtitle="PROJECT RESET 1.0 // NOX Command OS"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div className="rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-4 space-y-1.5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E63950]">
+              PROJECT RESET 1.0
+            </div>
+            <p className="text-[#F5F7FA] font-medium">
+              DISCIPLINE IS BUILT. NOT GIVEN.
+            </p>
+            <p className="text-[#8B95A7] leading-relaxed">
+              Personal productivity, habit tracking, study management, and self-discipline command centre powered by the local NOX engine.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#8B95A7]/15 bg-[#0D1220] p-4 space-y-1.5 flex flex-col justify-between">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B95A7]">
+                Creator & Architecture
+              </div>
+              <p className="mt-1.5 text-sm font-semibold uppercase tracking-[0.2em] text-[#F5F7FA]">
+                CREATED BY <span className="text-[#E63950]">BLOODY SENPAI</span>
+              </p>
+            </div>
+            <div className="pt-2 text-[11px] text-[#8B95A7]">
+              Offline-First PWA • Local IndexedDB Storage • Zero External Trackers
+            </div>
           </div>
         </div>
       </NoxCard>

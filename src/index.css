@@ -21,7 +21,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Custom subtle scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -41,7 +40,6 @@
   }
 }
 
-/* Tactical ambient background */
 .nox-ambient-bg {
   background-color: #070A12;
   background-image:
@@ -75,7 +73,157 @@
   animation: nox-breathe 8s ease-in-out infinite;
 }
 
-/* Light-dimmed tactical theme override when user switches theme preference */
+/* Cinematic Entry Animations (GPU-friendly transform & opacity) */
+@keyframes nox-scan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nox-scan-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes nox-pulse-core {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes nox-particle-float {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, -24px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes nox-crimson-sweep {
+  0% {
+    transform: translate3d(-110%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(160%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nox-reveal-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes nox-dashboard-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nox-scan-ring {
+  animation: nox-scan-spin 7s linear infinite;
+  will-change: transform;
+}
+
+.nox-scan-ring-reverse {
+  animation: nox-scan-spin-reverse 11s linear infinite;
+  will-change: transform;
+}
+
+.nox-pulse-core {
+  animation: nox-pulse-core 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.nox-particle {
+  animation: nox-particle-float 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.nox-sweep-beam {
+  animation: nox-crimson-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.nox-reveal-title {
+  animation: nox-reveal-scale 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.nox-dashboard-emerge {
+  animation: nox-dashboard-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nox-stagger-card {
+  opacity: 0;
+  animation: nox-dashboard-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nox-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nox-breathe,
+  .nox-scan-ring,
+  .nox-scan-ring-reverse,
+  .nox-pulse-core,
+  .nox-particle,
+  .nox-sweep-beam,
+  .nox-reveal-title,
+  .nox-dashboard-emerge,
+  .nox-stagger-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 html.theme-slate body,
 html.theme-slate .nox-ambient-bg {
   background-color: #0B101B;

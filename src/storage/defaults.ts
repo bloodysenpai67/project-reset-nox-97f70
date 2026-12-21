@@ -6,6 +6,8 @@ export const DEFAULT_SETTINGS: UserSettings = {
   wakeUpTime: '06:00',
   sleepTime: '22:30',
   soundEnabled: true,
+  introEnabled: true,
+  introSoundEnabled: false,
   theme: 'obsidian',
   dailyMission: 'Complete deep study blocks, honor core habits, and protect focus.',
 };

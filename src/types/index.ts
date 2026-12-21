@@ -16,6 +16,8 @@ export interface UserSettings {
   wakeUpTime: string; // "06:00"
   sleepTime: string; // "22:30"
   soundEnabled: boolean;
+  introEnabled: boolean;
+  introSoundEnabled: boolean;
   theme: ThemePreset;
   dailyMission: string;
 }
