@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nox-bg-primary: #070A12;
+    --nox-bg-secondary: #0D1220;
+    --nox-card: #111827;
+    --nox-accent: #B20D2D;
+    --nox-accent-secondary: #E63950;
+    --nox-text: #F5F7FA;
+    --nox-text-muted: #8B95A7;
+    --nox-border: rgba(139, 149, 167, 0.16);
+  }
+
+  html,
+  body {
+    background-color: #070A12;
+    color: #F5F7FA;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070A12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 149, 167, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(230, 57, 80, 0.5);
+  }
+}
+
+/* Tactical ambient background */
+.nox-ambient-bg {
+  background-color: #070A12;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(178, 13, 45, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 12%, rgba(230, 57, 80, 0.06), transparent 60%);
+}
+
+.nox-panel {
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 149, 167, 0.16);
+}
+
+.nox-panel-subtle {
+  background: rgba(13, 18, 32, 0.78);
+  border: 1px solid rgba(139, 149, 167, 0.12);
+}
+
+@keyframes nox-breathe {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-nox-breathe {
+  animation: nox-breathe 8s ease-in-out infinite;
+}
+
+/* Light-dimmed tactical theme override when user switches theme preference */
+html.theme-slate body,
+html.theme-slate .nox-ambient-bg {
+  background-color: #0B101B;
+}
+
+html.theme-crimson .nox-ambient-bg {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 20% 0%, rgba(178, 13, 45, 0.18), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(230, 57, 80, 0.1), transparent 60%);
+}
